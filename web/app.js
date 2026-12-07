@@ -228,7 +228,8 @@ function resultHTML(res) {
   const body = `${res.passed ? '✓ 通过' : '✕ 未通过'}${res.output ? '\n' + res.output : ''}${res.error ? '\n' + res.error : ''}`;
   let html = `<div class="output ${cls}" style="${mono}"><div class="console">${consoleHTML(body)}</div></div>`;
   if (res.tests && res.tests.length) {
-    html += `<div class="test-list">` + res.tests.map(t => `<div class="test"><span class="${t.passed ? 'ok' : 'bad'}">${t.passed ? '✓' : '✕'}</span><span>${esc(t.name || '测试')}${t.passed ? '' : ` · 期望 ${esc(t.expected)} / 实际 ${esc(t.actual)}`}</span></div>`).join('') + `</div>`;
+    const showTestText = s => esc(s ?? '').replace(/ /g, '·').replace(/\n/g, '↵');
+    html += `<div class="test-list">` + res.tests.map(t => `<div class="test"><span class="${t.passed ? 'ok' : 'bad'}">${t.passed ? '✓' : '✕'}</span><span>${esc(t.name || '测试')}${t.passed ? '' : ` · 期望 ${showTestText(t.expected)} / 实际 ${showTestText(t.actual)}`}</span></div>`).join('') + `</div>`;
   }
   return html;
 }

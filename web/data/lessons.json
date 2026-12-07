@@ -201,7 +201,7 @@
             "负索引从 -1 开始",
             "越界会报 IndexError"
           ],
-          "task": "输出 \"Quest\" 的第一个字符和最后一个字符。",
+          "task": "输出 \"Quest\" 的第一个字符和最后一个字符，必须分成两行：第一行 Q，第二行 t。",
           "starter": "s = \"Quest\"\n",
           "solution": "s = \"Quest\"\nprint(s[0])\nprint(s[-1])",
           "expected": "Q\nt",
