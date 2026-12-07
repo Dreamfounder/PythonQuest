@@ -1015,7 +1015,7 @@ function renderPython8() {
   const stage = data.stages[idx];
   app.innerHTML = `<div class="crumb"><a href="#" data-go="home">← 返回首页</a> · Python 3 主线 · ${idx} / ${data.stages.length}</div>
     <div class="split"><h1 style="margin:0">蛇之书</h1><span class="pill green">单线 · 唯一好结局</span></div>
-    <div class="small dim mt-s">第 ${stage.number} 关 · ${esc(stage.chapter)}</div>
+    <div class="small dim mt-s">第 ${stage.number} / ${data.stages.length} 页 · 第 ${stage.chapterNo || 1} / 10 章 · ${esc(stage.chapterName || stage.chapter)}</div>
     <div class="story-shell mt"><div id="j8-main"></div><aside class="story-side card"><div class="small dim">书页</div><div class="hero-stat"><strong>${idx} / ${data.stages.length}</strong><span>已翻页</span></div><div class="small muted mt">${esc(stage.title)}</div><div class="btn-row mt"><button class="btn ghost small" id="j8-home">回首页</button></div></aside></div>`;
   document.getElementById('j8-home').onclick = () => navigate('home');
   if (idx === 0 && !P.java8Prologue) {
@@ -1039,10 +1039,25 @@ function renderPython8Task(stage) {
   }
   main.innerHTML = `<div class="card"><div class="split"><span class="pill orange">编程关</span><span class="small dim">${esc(stage.title)}</span></div>
     <div class="block task"><h3>任务</h3>${nl(stage.prompt)}</div>
+    ${(stage.points || []).length ? `<div class="block"><h3>本页知识点</h3><ul class="points">${stage.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
+    ${stage.related ? `<div class="block example"><h3>相关知识点 / 真实库写法</h3><div>${nl(stage.related)}</div></div>` : ''}
+    ${(stage.hints || []).length ? `<div class="block"><h3>提示（点一次显示一条）</h3><div id="j8-hints"></div><button class="btn ghost small mt-s" id="j8-hint-btn">显示一条提示</button></div>` : ''}
     <div class="editor-card"><div class="editor-head"><span class="dots"><i></i><i></i><i></i></span><span>main.py · 不计时</span></div><textarea class="editor" id="j8-code">${esc(P.code['java8:' + stage.id] || stage.starter || '')}</textarea></div>
     <div class="btn-row mt-s"><button class="btn" id="j8-run">▶ 运行并修复</button><button class="btn ghost" id="j8-reset">重置</button></div><div id="j8-result"></div></div>`;
   loadEditor(document.getElementById('j8-code'), P.code['java8:' + stage.id] || stage.starter || '', 'java8:' + stage.id);
   document.getElementById('j8-reset').onclick = () => { if (activeCM) activeCM.setValue(stage.starter || ''); };
+  let hintIndex = 0;
+  const hintBtn = document.getElementById('j8-hint-btn');
+  if (hintBtn) {
+    hintBtn.onclick = () => {
+      if (hintIndex >= stage.hints.length) return;
+      const row = document.createElement('div');
+      row.className = 'small muted mt-s';
+      row.textContent = '· ' + stage.hints[hintIndex++];
+      document.getElementById('j8-hints').appendChild(row);
+      if (hintIndex >= stage.hints.length) hintBtn.disabled = true;
+    };
+  }
   const run = document.getElementById('j8-run');
   run.onclick = async () => {
     run.disabled = true; run.textContent = '运行中…';
