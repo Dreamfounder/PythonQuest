@@ -116,6 +116,7 @@ pre, code, .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", m
 .btn:hover { filter: brightness(1.08); }
 .btn:active { transform: translateY(1px); }
 .btn.blue { background: var(--blue); }
+.btn.cyan { background: var(--cyan); }
 .btn.gold { background: var(--yellow); }
 .btn.orange { background: var(--orange); }
 .btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); font-weight: 600; }

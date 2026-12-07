@@ -73,7 +73,7 @@ function touchStudy() {
   P.lastStudy = key;
   save();
 }
-function isPython8(l) { return !l.since && !l.classic; }
+function isPython8(l) { return !l.since && !l.classic && !l.ds; }
 function java8Remaining() {
   return lessons.filter(l => isPython8(l) && !P.completed.includes(l.id)).length;
 }
@@ -320,7 +320,8 @@ function initData(l, s, j) {
   lessons = [];
   let lessonNo = 0;
   for (const ch of chapters) for (const les of ch.lessons) {
-    const item = Object.assign({}, les, {_chapter: ch, number: ++lessonNo});
+    const n = ++lessonNo;
+    const item = Object.assign({}, les, {_chapter: ch, number: les.ds ? (les.number || n) : n});
     lessons.push(item); lessonMap.set(les.id, item);
   }
   for (const st of s.stories) storyMap.set(st.id, st);
@@ -355,6 +356,9 @@ function renderHome() {
   const storyEndings = Object.values(P.storyEndings).reduce((n, a) => n + a.length, 0);
   const classicLessons = lessons.filter(l => l.classic);
   const classicDone = classicLessons.filter(l => P.completed.includes(l.id)).length;
+  const dsLessons = lessons.filter(l => l.ds);
+  const dsDone = dsLessons.filter(l => P.completed.includes(l.id)).length;
+  const coreLessons = lessons.filter(l => !l.ds);
   const mainlineTotal = state.data?.java8?.stages?.length || 0;
   const storyTotal = state.data?.stories?.stories?.length || 0;
   setStatus('离线课程 · 本地进度', false);
@@ -362,7 +366,7 @@ function renderHome() {
   <section class="hero">
     <div class="eyebrow">PYTHONQUEST · WEB EDITION</div>
     <h1>把 Python 学会，<span style="color:var(--accent)">再写进自己的故事。</span></h1>
-    <p>${lessons.length} 个教程关卡、${storyTotal} 个分支故事、${mainlineTotal} 关 Python 3 主线，外加一个自由编程工作台。代码在浏览器里运行，不依赖后端。</p>
+    <p>${coreLessons.length} 个 Python 关卡、${dsLessons.length} 个数据科学练习、${storyTotal} 个分支故事、${mainlineTotal} 关 Python 3 主线，外加自由编程工作台。</p>
     <div class="hero-stats">
       <div class="hero-stat"><strong>${done}</strong><span>已完成关卡</span></div>
       <div class="hero-stat"><strong>Lv.${level()}</strong><span>${P.xp} XP · 连击 x${P.combo}</span></div>
@@ -375,9 +379,9 @@ function renderHome() {
   <div class="mode-grid">
     <article class="card mode-card">
       <span class="pill green">闯关模式</span>
-      <h3>${lessons.length} 关，从 Hello World 到经典算法</h3>
+      <h3>${coreLessons.length} 关，从 Hello World 到经典算法</h3>
       <p>逐关讲解、示例、提示、自动测试；新增单独的“经典题单”章节。建议先走完 Python 3 主线。</p>
-      <div class="stat">${done} / ${lessons.length} 已完成 · ${chapters.length} 章</div>
+      <div class="stat">${done} / ${lessons.length} 已完成 · ${chapters.length} 章（含数据科学）</div>
       <div class="btn-row"><button class="btn" data-go="challenge">进入闯关 →</button></div>
     </article>
     <article class="card mode-card java8">
@@ -393,6 +397,13 @@ function renderHome() {
       <p>FizzBuzz、二分查找、两数之和、有效括号、汉诺塔……单独成章，不混进 Python 3 主线。</p>
       <div class="stat">${classicDone} / ${classicLessons.length} 已完成 · 第 ${chapters.length} 章</div>
       <div class="btn-row"><button class="btn orange" data-classic>进入经典题单 →</button></div>
+    </article>
+    <article class="card mode-card">
+      <span class="pill cyan">数据科学导论</span>
+      <h3>WIA1007 · ${dsLessons.length} 个数据科学练习</h3>
+      <p>从数据类型、Tidy Data、预处理到 EDA 和机器学习入门。浏览器用纯 Python 模拟，旁边给出 pandas / NumPy / sklearn 的真实写法。</p>
+      <div class="stat">${dsDone} / ${dsLessons.length} 已完成 · 9 个章节</div>
+      <div class="btn-row"><button class="btn cyan" data-go="datascience">进入数据科学 →</button></div>
     </article>
     <article class="card mode-card story">
       <span class="pill purple">剧情模式</span>
@@ -492,6 +503,7 @@ function renderChallenge() {
   <div id="chapters"></div>`;
   const wrap = document.getElementById('chapters');
   for (const ch of chapters) {
+    if (ch.tutorial || ch.ds) continue;
     if (onlyClassic && ch.id !== 'classics') continue;
     const visible = only8 ? ch.lessons.filter(isPython8) : ch.lessons;
     if (!visible.length) continue;
@@ -517,6 +529,40 @@ function renderChallenge() {
   const route = document.getElementById('route-java8');
   if (route) route.onclick = () => { const n = nextPython8(); if (n) openLesson(n.id); };
 }
+
+/* ---------------- WIA1007 Data Science ---------------- */
+function renderDataScience() {
+  setStatus('数据科学 · WIA1007 学习路径', false);
+  const dsChapters = chapters.filter(c => c.ds);
+  const all = dsChapters.reduce((n, c) => n + c.lessons.length, 0);
+  const done = dsChapters.reduce((n, c) => n + c.lessons.filter(l => P.completed.includes(l.id)).length, 0);
+  app.innerHTML = `
+  <div class="section-head">
+    <div><h2>数据科学导论</h2><p>按 WIA1007 的课程顺序整理：数据、工具、整洁数据、预处理、EDA、机器学习。</p></div>
+    <span class="pill cyan">${done} / ${all} 已完成</span>
+  </div>
+  <div class="card" style="padding:14px 16px;border-color:#28506a;background:#101f2b">
+    <div class="split"><span class="pill blue">怎么学</span><span class="small muted">浏览器里的代码用纯 Python 模拟数据处理；真实项目中的 pandas / NumPy / Matplotlib / sklearn 写法放在每关“相关知识点”里。</span></div>
+  </div>
+  <div id="ds-sections"></div>`;
+  const wrap = document.getElementById('ds-sections');
+  for (const ch of dsChapters) {
+    const chDone = ch.lessons.filter(l => P.completed.includes(l.id)).length;
+    const section = document.createElement('section');
+    section.className = 'chapter tutorial-chapter';
+    section.innerHTML = `<div class="chapter-head"><div><h3>${esc(ch.title)}</h3><div class="small muted">${esc(ch.subtitle || '')}</div></div><span class="count">${chDone}/${ch.lessons.length}</span></div>
+      <div class="small dim" style="margin:-2px 0 8px">${esc(ch.topics || '')}</div><div class="lesson-list"></div>`;
+    const list = section.querySelector('.lesson-list');
+    for (const q of ch.lessons) {
+      const b = document.createElement('button');
+      b.className = 'lesson-row' + (P.completed.includes(q.id) ? ' done' : '');
+      b.innerHTML = `<span class="num">${esc(q.number || '')}</span><span class="dot"></span><span class="title">${esc(q.title)}<br><span class="small dim">${esc(q.subtitle || '')}</span></span><span class="meta">${'★'.repeat(Math.max(1, q.difficulty || 1))}</span>`;
+      b.onclick = () => openLesson(q.id);
+      list.appendChild(b);
+    }
+    wrap.appendChild(section);
+  }
+}
 function openLesson(id) {
   const lesson = lessonMap.get(id);
   if (!lesson) return;
@@ -540,8 +586,8 @@ function renderLesson() {
   setStatus('闯关模式 · ' + (l.since || 'Python 3'), false);
   app.innerHTML = `
   <article class="lesson-page">
-    <div class="crumb"><a href="#" data-go="challenge">← 返回关卡列表</a> · ${esc(l._chapter.title)}</div>
-    <div class="split"><h1>${esc(l.title)}</h1><span class="pill ${l.since ? 'blue' : 'green'}">${esc(l.since || 'Python 3')}</span></div>
+    <div class="crumb"><a href="#" data-go="${l.ds ? 'datascience' : 'challenge'}">← ${l.ds ? '返回数据科学' : '返回关卡列表'}</a> · ${esc(l._chapter.title)}</div>
+    <div class="split"><h1>${esc(l.title)}</h1><span class="pill ${l.ds ? 'cyan' : l.since ? 'blue' : 'green'}">${esc(l.ds ? '数据科学' : l.since || 'Python 3')}</span></div>
     <div class="subtitle">${esc(l.subtitle || '')} · ${'★'.repeat(Math.max(1, l.difficulty || 1))} · 约 ${l.minutes || 10} 分钟</div>
     <div class="lesson-layout">
       <div class="lesson-copy">
@@ -549,6 +595,7 @@ function renderLesson() {
         <div class="block plain"><h3>大白话</h3><div>${nl(l.plain)}</div></div>
         ${l.example ? `<div class="block example"><h3>示例代码</h3><pre>${esc(l.example)}</pre>${l.exampleOutput ? `<p class="small dim" style="margin-top:8px">输出：${esc(l.exampleOutput)}</p>` : ''}</div>` : ''}
         <div class="block"><h3>知识点</h3><ul class="points">${(l.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>
+        ${l.related ? `<div class="block example"><h3>相关知识点 / 真实库写法</h3><div>${nl(l.related)}</div></div>` : ''}
         <div class="block task"><h3>本关任务</h3><div>${nl(l.task)}</div></div>
         ${l.extension ? `<div class="block extension"><h3>支线任务 · ${esc(l.extension.title || '')}</h3><p>${nl(l.extension.flavor || '')}</p><p><b>${nl(l.extension.prompt || '')}</b></p><div class="choices" id="ext-options">${l.extension.options.map((o, i) => `<button class="choice" data-ext="${i}">${String.fromCharCode(65 + i)}　${esc(o)}</button>`).join('')}</div><div id="ext-result" class="small muted mt"></div></div>` : ''}
         ${(l.hints || []).length ? `<div class="block"><h3>提示（点一次显示一条）</h3><div id="hints"></div><button class="btn ghost small mt-s" id="hint-btn">显示一条提示</button></div>` : ''}
@@ -1200,6 +1247,7 @@ function render() {
   switch (state.view) {
     case 'home': renderHome(); break;
     case 'challenge': renderChallenge(); break;
+    case 'datascience': renderDataScience(); break;
     case 'lesson': renderLesson(); break;
     case 'stories': renderStories(); break;
     case 'story': renderStory(); break;
@@ -1214,7 +1262,7 @@ function render() {
     el.onclick = () => { state.chapterFilter = el.dataset.filter; renderChallenge(); };
   });
   document.querySelectorAll('[data-nav]').forEach(el => {
-    const map = {home:'home',challenge:'challenge',stories:'stories',java8:'java8',free:'free'};
+    const map = {home:'home',challenge:'challenge',datascience:'datascience',stories:'stories',java8:'java8',free:'free'};
     el.classList.toggle('active', map[el.dataset.nav] === state.view || (state.view === 'lesson' && el.dataset.nav === 'challenge'));
     el.onclick = e => { e.preventDefault(); navigate(map[el.dataset.nav]); };
   });

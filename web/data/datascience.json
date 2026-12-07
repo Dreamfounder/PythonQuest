@@ -1,0 +1,1258 @@
+{
+  "chapters": [
+    {
+      "id": "ds-intro",
+      "title": "数据科学导论",
+      "subtitle": "数据、类型、流程与问题",
+      "desc": "数据、类型、流程与问题",
+      "topics": "数据/信息、定量/定性、离散/连续、生命周期",
+      "color": "#5ED3B8",
+      "ds": true,
+      "lessons": [
+        {
+          "id": "ds-intro-q1",
+          "number": "D1.1",
+          "chapter": "ds-intro",
+          "title": "什么是数据",
+          "subtitle": "从原始事实到可用信息",
+          "difficulty": 1,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "数据是原始事实、数字、文本、图像或观测。经过整理和解释后，数据才会变成信息。",
+          "plain": "数据像未整理的食材，信息是做好的一道菜。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "数据可以是数字、文本、日期",
+            "先有数据再有信息",
+            "print 逐行输出"
+          ],
+          "related": "在本课程中，pandas 的 DataFrame 是常见的表格数据容器；浏览器练习先用 list 模拟。",
+          "task": "把 [\"42\", \"red\", \"2026-01-01\"] 按顺序输出，并在每行前加 data: ",
+          "starter": "items = [\"42\", \"red\", \"2026-01-01\"]\n# TODO: 逐行输出 data: ...\n",
+          "solution": "items = [\"42\", \"red\", \"2026-01-01\"]\nfor x in items:\n    print(\"data: \" + x)",
+          "expected": "data: 42\ndata: red\ndata: 2026-01-01",
+          "hints": [
+            "每行一个元素",
+            "使用 for 循环",
+            "字符串拼接：print(\"data: \" + x)"
+          ],
+          "minutes": 11
+        },
+        {
+          "id": "ds-intro-q2",
+          "number": "D1.2",
+          "chapter": "ds-intro",
+          "title": "定量与定性",
+          "subtitle": "区分数值和类别",
+          "difficulty": 1,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "定量数据描述数量，可做算术；定性数据描述类别，通常做计数或分组。",
+          "plain": "定量是“多少”，定性是“哪一种”。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "height/age 是定量",
+            "color/city 是定性",
+            "用列表推导式或循环筛选"
+          ],
+          "related": "pandas 中数值列可用 describe()，类别列可用 value_counts()。",
+          "task": "把 [\"height\", \"color\", \"age\", \"city\"] 分成 quantitative 和 qualitative，按原顺序输出两行。",
+          "starter": "items = [\"height\", \"color\", \"age\", \"city\"]\n# TODO\n",
+          "solution": "items = [\"height\", \"color\", \"age\", \"city\"]\nquant = [x for x in items if x in (\"height\", \"age\")]\nqual = [x for x in items if x not in (\"height\", \"age\")]\nprint(quant)\nprint(qual)",
+          "expected": "['height', 'age']\n['color', 'city']",
+          "hints": [
+            "先判断哪些能参与算术",
+            "分别构造两个列表",
+            "print 两个列表"
+          ],
+          "minutes": 11
+        },
+        {
+          "id": "ds-intro-q3",
+          "number": "D1.3",
+          "chapter": "ds-intro",
+          "title": "离散与连续",
+          "subtitle": "数值数据的两种形态",
+          "difficulty": 2,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "离散数据通常只能取分隔值（人数、车辆数），连续数据可以在区间内取任意值（身高、时间）。",
+          "plain": "离散像台阶，连续像斜坡。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "laptops/cars 是计数",
+            "height/time 是连续测量",
+            "用两个列表"
+          ],
+          "related": "离散值常来自计数，连续值常来自测量；pandas 里都可能是 int/float。",
+          "task": "把 [\"laptops\", \"cars\", \"height\", \"time\"] 分成 discrete 和 continuous 并按原顺序输出。",
+          "starter": "items = [\"laptops\", \"cars\", \"height\", \"time\"]\n# TODO\n",
+          "solution": "items = [\"laptops\", \"cars\", \"height\", \"time\"]\ndiscrete = [x for x in items if x in (\"laptops\", \"cars\")]\ncontinuous = [x for x in items if x not in (\"laptops\", \"cars\")]\nprint(discrete)\nprint(continuous)",
+          "expected": "['laptops', 'cars']\n['height', 'time']",
+          "hints": [
+            "计数型通常离散",
+            "测量型通常连续",
+            "输出两个列表"
+          ],
+          "minutes": 14
+        },
+        {
+          "id": "ds-intro-q4",
+          "number": "D1.4",
+          "chapter": "ds-intro",
+          "title": "数据科学流程",
+          "subtitle": "从问题到行动",
+          "difficulty": 1,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "典型流程：提出问题 → 获取数据 → 清洗 → 探索 → 建模 → 评估 → 解释与沟通。",
+          "plain": "先问对问题，再动数据；否则越算越偏。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "问题在数据之前",
+            "清洗在 EDA 之前",
+            "评估在建模之后"
+          ],
+          "related": "实际项目会迭代，不是严格瀑布；pandas 常用于清洗/EDA，sklearn 常用于建模/评估。",
+          "task": "输出流程顺序，每行一个阶段。",
+          "starter": "# TODO: print stages\n",
+          "solution": "stages = [\"ask\", \"acquire\", \"clean\", \"explore\", \"model\", \"evaluate\", \"communicate\"]\nfor s in stages:\n    print(s)",
+          "expected": "ask\nacquire\nclean\nexplore\nmodel\nevaluate\ncommunicate",
+          "hints": [
+            "按生命周期排序",
+            "输出英文阶段名",
+            "每行一个"
+          ],
+          "minutes": 11
+        }
+      ]
+    },
+    {
+      "id": "ds-python",
+      "title": "Python 数据科学工具",
+      "subtitle": "Notebook、NumPy、Pandas、可视化",
+      "desc": "Notebook、NumPy、Pandas、可视化",
+      "topics": "Jupyter、NumPy、pandas、Matplotlib/Seaborn、sklearn",
+      "color": "#6CB6FF",
+      "ds": true,
+      "lessons": [
+        {
+          "id": "ds-python-q1",
+          "number": "D2.1",
+          "chapter": "ds-python",
+          "title": "Jupyter 工作流",
+          "subtitle": "cell、kernel 和结果",
+          "difficulty": 1,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "Jupyter Notebook 由 cell 组成，kernel 保存运行状态；代码、输出和说明可以放在同一份文档里。",
+          "plain": "Notebook 像实验记录本，能一边写一边看结果。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "cell 是代码块",
+            "kernel 负责执行",
+            "output 是结果"
+          ],
+          "related": "Jupyter、Colab、VS Code Notebook 都是同一类工作流。",
+          "task": "输出三个字符串：cell / kernel / output。",
+          "starter": "# TODO\n",
+          "solution": "print(\"cell\")\nprint(\"kernel\")\nprint(\"output\")",
+          "expected": "cell\nkernel\noutput",
+          "hints": [
+            "每行一个词",
+            "直接 print",
+            "不要执行外部命令"
+          ],
+          "minutes": 11
+        },
+        {
+          "id": "ds-python-q2",
+          "number": "D2.2",
+          "chapter": "ds-python",
+          "title": "用纯 Python 算均值",
+          "subtitle": "NumPy 之前先懂公式",
+          "difficulty": 2,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "均值 = 总和 / 个数。NumPy 的 mean() 只是把这个过程做得更快。",
+          "plain": "把一堆数加起来，再平均分。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "sum 求和",
+            "len 取个数",
+            "除法得到 float"
+          ],
+          "related": "NumPy 写法：import numpy as np; np.mean(nums)。",
+          "task": "nums = [2, 4, 6, 8]，计算均值并输出：5.0",
+          "starter": "nums = [2, 4, 6, 8]\n# TODO\n",
+          "solution": "nums = [2, 4, 6, 8]\nprint(sum(nums) / len(nums))",
+          "expected": "5.0",
+          "hints": [
+            "先 sum(nums)",
+            "再除以 len(nums)",
+            "print 结果"
+          ],
+          "minutes": 14
+        },
+        {
+          "id": "ds-python-q3",
+          "number": "D2.3",
+          "chapter": "ds-python",
+          "title": "用列表模拟 DataFrame",
+          "subtitle": "行、列和记录",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "表格数据可以看成“记录列表”，每条记录是一个字典，键是列名。",
+          "plain": "一行是一条记录，列名是每行共有的键。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "遍历 rows",
+            "用 row[\"name\"]",
+            "拼成 name=score"
+          ],
+          "related": "pandas 中用 DataFrame(rows)，df[\"name\"] 取列。",
+          "task": "rows = [{\"name\":\"Ada\",\"score\":90},{\"name\":\"Bob\",\"score\":80}]，输出两行 name=score。",
+          "starter": "rows = [{\"name\":\"Ada\",\"score\":90},{\"name\":\"Bob\",\"score\":80}]\n# TODO\n",
+          "solution": "rows = [{\"name\":\"Ada\",\"score\":90},{\"name\":\"Bob\",\"score\":80}]\nfor row in rows:\n    print(row[\"name\"] + \"=\" + str(row[\"score\"]))",
+          "expected": "Ada=90\nBob=80",
+          "hints": [
+            "for row in rows",
+            "取两个字段",
+            "print 拼接"
+          ],
+          "minutes": 17
+        },
+        {
+          "id": "ds-python-q4",
+          "number": "D2.4",
+          "chapter": "ds-python",
+          "title": "图表类型选择",
+          "subtitle": "先问关系，再选图",
+          "difficulty": 2,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "比较类别用柱状图，看趋势用折线图，看分布用直方图，看两变量关系用散点图。",
+          "plain": "不同问题配不同眼镜。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "bar 比较类别",
+            "line 看时间趋势",
+            "hist 看分布",
+            "scatter 看关系"
+          ],
+          "related": "Matplotlib、Seaborn 只是画图工具；先选对图比调颜色更重要。",
+          "task": "把 [\"bar\",\"line\",\"hist\",\"scatter\"] 按顺序输出，并在后面加 chart 字样。",
+          "starter": "charts = [\"bar\", \"line\", \"hist\", \"scatter\"]\n# TODO\n",
+          "solution": "charts = [\"bar\", \"line\", \"hist\", \"scatter\"]\nfor c in charts:\n    print(c + \" chart\")",
+          "expected": "bar chart\nline chart\nhist chart\nscatter chart",
+          "hints": [
+            "遍历列表",
+            "print x + \" chart\"",
+            "保留顺序"
+          ],
+          "minutes": 14
+        }
+      ]
+    },
+    {
+      "id": "ds-tidy",
+      "title": "问题与整洁数据",
+      "subtitle": "Tidy Data、CSV、JSON",
+      "desc": "Tidy Data、CSV、JSON",
+      "topics": "观测/变量、宽长表、CSV、JSON",
+      "color": "#FFD43B",
+      "ds": true,
+      "lessons": [
+        {
+          "id": "ds-tidy-q1",
+          "number": "D3.1",
+          "chapter": "ds-tidy",
+          "title": "Tidy Data 三原则",
+          "subtitle": "一行一条观测",
+          "difficulty": 2,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "Tidy data：每个变量一列，每条观测一行，每个单元格一个值。",
+          "plain": "把表格摆成“一行一个样本”。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "一列一个变量",
+            "一行一个观测",
+            "一格一个值"
+          ],
+          "related": "pandas 的 melt/pivot 用于宽长表转换。",
+          "task": "输出 tidy 三条规则的编号：1 / 2 / 3。",
+          "starter": "# TODO\n",
+          "solution": "for i in range(1, 4):\n    print(i)",
+          "expected": "1\n2\n3",
+          "hints": [
+            "三条规则",
+            "按 1,2,3 输出",
+            "每行一个"
+          ],
+          "minutes": 14
+        },
+        {
+          "id": "ds-tidy-q2",
+          "number": "D3.2",
+          "chapter": "ds-tidy",
+          "title": "宽表转长表",
+          "subtitle": "melt 的思想",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "宽表把多个变量放在列名里；长表把列名变成一个“变量”列、值变成一个“值”列。",
+          "plain": "把横着放的列，折叠成竖着的两列。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "每行 city/year/value",
+            "2024 和 2025 两个年份",
+            "共 4 行"
+          ],
+          "related": "pandas: df.melt(id_vars=\"city\", var_name=\"year\", value_name=\"value\")。",
+          "task": "把 {\"city\":[\"A\",\"B\"],\"2024\":[10,20],\"2025\":[15,25]} 转成三行 (city, year, value)。",
+          "starter": "data = {\"city\":[\"A\",\"B\"],\"2024\":[10,20],\"2025\":[15,25]}\n# TODO\n",
+          "solution": "data = {\"city\":[\"A\",\"B\"],\"2024\":[10,20],\"2025\":[15,25]}\nfor year in (\"2024\", \"2025\"):\n    for i, city in enumerate(data[\"city\"]):\n        print(city + \" \" + year + \" \" + str(data[year][i]))",
+          "expected": "A 2024 10\nB 2024 20\nA 2025 15\nB 2025 25",
+          "hints": [
+            "先遍历年份",
+            "每行拼接 city",
+            "输出 year/value"
+          ],
+          "minutes": 17
+        },
+        {
+          "id": "ds-tidy-q3",
+          "number": "D3.3",
+          "chapter": "ds-tidy",
+          "title": "解析 CSV 文本",
+          "subtitle": "split 与类型转换",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "CSV 第一行是列名，后续每行是记录；按逗号拆分后要转换数字。",
+          "plain": "CSV 就是逗号分隔的普通文本。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "splitlines 分行",
+            "split(\",\") 分列",
+            "int 转分数"
+          ],
+          "related": "pandas.read_csv 会帮你完成这一步。",
+          "task": "解析 \"name,score\\nAda,90\\nBob,80\"，输出 Ada:90 和 Bob:80。",
+          "starter": "text = \"name,score\\nAda,90\\nBob,80\"\n# TODO\n",
+          "solution": "text = \"name,score\\nAda,90\\nBob,80\"\nlines = text.splitlines()\nfor line in lines[1:]:\n    name, score = line.split(\",\")\n    print(name + \":\" + score)",
+          "expected": "Ada:90\nBob:80",
+          "hints": [
+            "去掉表头",
+            "每行拆两列",
+            "输出 name:score"
+          ],
+          "minutes": 17
+        },
+        {
+          "id": "ds-tidy-q4",
+          "number": "D3.4",
+          "chapter": "ds-tidy",
+          "title": "JSON 读取",
+          "subtitle": "嵌套数据的键路径",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "JSON 用对象/数组表达嵌套结构；先找到键，再取需要的值。",
+          "plain": "JSON 像带名字的盒子，一层层打开。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "json.loads",
+            "取 name",
+            "join skills"
+          ],
+          "related": "pandas.json_normalize 可把嵌套 JSON 摊平。",
+          "task": "解析 {\"name\":\"Ada\",\"skills\":[\"Python\",\"SQL\"]}，输出 Ada 和 Python,SQL。",
+          "starter": "text = '{\"name\":\"Ada\",\"skills\":[\"Python\",\"SQL\"]}'\n# TODO: 不导入 json，按固定结构解析\n",
+          "solution": "text = '{\"name\":\"Ada\",\"skills\":[\"Python\",\"SQL\"]}'\nname = text.split('\"name\":\"')[1].split('\"')[0]\npart = text.split('\"skills\":[')[1].split(']')[0]\nskills = [s.strip().strip('\"') for s in part.split(',')]\nprint(name)\nprint(\",\".join(skills))",
+          "expected": "Ada\nPython,SQL",
+          "hints": [
+            "先 loads",
+            "取 skills 列表",
+            "用 , 连接"
+          ],
+          "minutes": 17
+        }
+      ]
+    },
+    {
+      "id": "ds-prep1",
+      "title": "数据预处理 I",
+      "subtitle": "缺失、重复、异常值",
+      "desc": "缺失、重复、异常值",
+      "topics": "缺失值、去重、IQR、清洗",
+      "color": "#FF9F6E",
+      "ds": true,
+      "lessons": [
+        {
+          "id": "ds-prep1-q1",
+          "number": "D4.1",
+          "chapter": "ds-prep1",
+          "title": "缺失值识别",
+          "subtitle": "None 与空字符串",
+          "difficulty": 2,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "缺失值可能是 None、空字符串或特殊标记；先统计缺失位置，再决定删除或填充。",
+          "plain": "先找洞，再补洞。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "None 是缺失",
+            "空字符串也算缺失",
+            "遍历计数"
+          ],
+          "related": "pandas 用 isna()/isnull() 统计缺失。",
+          "task": "values = [10, None, 20, \"\", 30]，统计 None 和空字符串的总数，输出 2。",
+          "starter": "values = [10, None, 20, \"\", 30]\n# TODO\n",
+          "solution": "values = [10, None, 20, \"\", 30]\ncount = 0\nfor v in values:\n    if v is None or v == \"\":\n        count += 1\nprint(count)",
+          "expected": "2",
+          "hints": [
+            "count 初始 0",
+            "判断 v is None or v == \"\"",
+            "输出 count"
+          ],
+          "minutes": 14
+        },
+        {
+          "id": "ds-prep1-q2",
+          "number": "D4.2",
+          "chapter": "ds-prep1",
+          "title": "缺失值填充",
+          "subtitle": "用均值填补",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "数值列常用均值/中位数填充；类别列常用众数或 \"Unknown\"。",
+          "plain": "洞太大时，用周围数据的平均水平补上。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "先求非缺失均值",
+            "替换 None",
+            "用列表推导式"
+          ],
+          "related": "pandas: df[\"col\"].fillna(df[\"col\"].mean())。",
+          "task": "values = [10, None, 20, 30]，用非缺失值的均值填充，输出 [10.0, 20.0, 20.0, 30.0]。",
+          "starter": "values = [10, None, 20, 30]\n# TODO\n",
+          "solution": "values = [10, None, 20, 30]\nvalid = [v for v in values if v is not None]\navg = sum(valid) / len(valid)\nresult = [float(avg if v is None else v) for v in values]\nprint(result)",
+          "expected": "[10.0, 20.0, 20.0, 30.0]",
+          "hints": [
+            "mean = sum/len",
+            "遍历替换",
+            "输出列表"
+          ],
+          "minutes": 17
+        },
+        {
+          "id": "ds-prep1-q3",
+          "number": "D4.3",
+          "chapter": "ds-prep1",
+          "title": "重复记录",
+          "subtitle": "去重前后比较",
+          "difficulty": 2,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "重复记录会让统计结果偏向重复样本；用集合或去重逻辑保留第一次出现。",
+          "plain": "同一条记录出现两次，会偷偷给某个样本加权。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "set 去重会丢顺序",
+            "用 seen 记录已出现",
+            "保留首次"
+          ],
+          "related": "pandas: df.drop_duplicates()。",
+          "task": "values = [1,2,2,3,1]，去重并保持首次出现顺序，输出 [1, 2, 3]。",
+          "starter": "values = [1, 2, 2, 3, 1]\n# TODO\n",
+          "solution": "values = [1, 2, 2, 3, 1]\nseen = set()\nresult = []\nfor v in values:\n    if v not in seen:\n        seen.add(v)\n        result.append(v)\nprint(result)",
+          "expected": "[1, 2, 3]",
+          "hints": [
+            "seen = set()",
+            "遍历，未见过才加入",
+            "输出列表"
+          ],
+          "minutes": 14
+        },
+        {
+          "id": "ds-prep1-q4",
+          "number": "D4.4",
+          "chapter": "ds-prep1",
+          "title": "IQR 异常值",
+          "subtitle": "用四分位数找离群点",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "IQR = Q3 - Q1；低于 Q1-1.5IQR 或高于 Q3+1.5IQR 的值可视为异常。",
+          "plain": "把中间一半数据的“宽度”量出来，离得太远就是异常。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "先排序",
+            "Q1/Q3 位置",
+            "IQR 与边界"
+          ],
+          "related": "pandas 可用 quantile(0.25/0.75) 计算。",
+          "task": "values = [1,2,3,4,5,100]，输出 100 是否异常：True",
+          "starter": "values = [1, 2, 3, 4, 5, 100]\n# TODO\n",
+          "solution": "values = [1, 2, 3, 4, 5, 100]\ns = sorted(values)\nq1 = s[len(s)//4]\nq3 = s[(3*len(s))//4]\niqr = q3 - q1\nupper = q3 + 1.5 * iqr\nprint(100 > upper)",
+          "expected": "True",
+          "hints": [
+            "排序后取四分位",
+            "计算 lower/upper",
+            "判断 100 > upper"
+          ],
+          "minutes": 20
+        }
+      ]
+    },
+    {
+      "id": "ds-prep2",
+      "title": "数据预处理 II",
+      "subtitle": "编码、缩放、分箱",
+      "desc": "编码、缩放、分箱",
+      "topics": "one-hot、Min-Max、Z-score、discretization",
+      "color": "#B392F0",
+      "ds": true,
+      "lessons": [
+        {
+          "id": "ds-prep2-q1",
+          "number": "D5.1",
+          "chapter": "ds-prep2",
+          "title": "One-hot 编码",
+          "subtitle": "把类别变成 0/1",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "One-hot 为每个类别建一列，当前类别为 1，其余为 0。",
+          "plain": "每个类别有自己的开关，只有一个打开。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "类别顺序 red,blue",
+            "red -> [1,0]",
+            "blue -> [0,1]"
+          ],
+          "related": "pandas: pd.get_dummies(df[\"color\"])。",
+          "task": "把 [\"red\",\"blue\",\"red\"] 编码成 two columns，输出 [[1,0],[0,1],[1,0]]。",
+          "starter": "colors = [\"red\", \"blue\", \"red\"]\n# TODO\n",
+          "solution": "colors = [\"red\", \"blue\", \"red\"]\nresult = [[1, 0] if c == \"red\" else [0, 1] for c in colors]\nprint(result)",
+          "expected": "[[1, 0], [0, 1], [1, 0]]",
+          "hints": [
+            "建立类别列表",
+            "每个值生成一行",
+            "print 列表"
+          ],
+          "minutes": 17
+        },
+        {
+          "id": "ds-prep2-q2",
+          "number": "D5.2",
+          "chapter": "ds-prep2",
+          "title": "Min-Max 归一化",
+          "subtitle": "缩放到 0 到 1",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "x_norm = (x - min) / (max - min)。",
+          "plain": "把所有值压进 0 到 1 的尺子。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "先找 min/max",
+            "每个值减 min",
+            "再除以范围"
+          ],
+          "related": "sklearn: MinMaxScaler()。",
+          "task": "values = [10, 20, 30]，输出 [0.0, 0.5, 1.0]。",
+          "starter": "values = [10, 20, 30]\n# TODO\n",
+          "solution": "values = [10, 20, 30]\nlo, hi = min(values), max(values)\nprint([(v - lo) / (hi - lo) for v in values])",
+          "expected": "[0.0, 0.5, 1.0]",
+          "hints": [
+            "min=10 max=30",
+            "范围 20",
+            "逐个计算"
+          ],
+          "minutes": 17
+        },
+        {
+          "id": "ds-prep2-q3",
+          "number": "D5.3",
+          "chapter": "ds-prep2",
+          "title": "Z-score 标准化",
+          "subtitle": "均值为 0，标准差为 1",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "z = (x - mean) / std；标准化不改变分布形状，只改变尺度。",
+          "plain": "把数据移到以 0 为中心、以标准差为单位的坐标。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "mean=4",
+            "总体标准差",
+            "公式 (x-mean)/std"
+          ],
+          "related": "sklearn: StandardScaler()。",
+          "task": "values = [2,4,6]，输出标准化结果（保留两位小数）。",
+          "starter": "values = [2, 4, 6]\n# TODO\n",
+          "solution": "values = [2, 4, 6]\nmean = sum(values) / len(values)\nvar = sum((x - mean) ** 2 for x in values) / len(values)\nstd = var ** 0.5\nprint([round((x - mean) / std, 2) for x in values])",
+          "expected": "[-1.22, 0.0, 1.22]",
+          "hints": [
+            "先求均值",
+            "求方差/标准差",
+            "逐个格式化"
+          ],
+          "minutes": 20
+        },
+        {
+          "id": "ds-prep2-q4",
+          "number": "D5.4",
+          "chapter": "ds-prep2",
+          "title": "分箱",
+          "subtitle": "把连续值离散化",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "分箱把连续数值按区间映射到类别，例如 0-59 不及格、60-79 及格、80-100 优秀。",
+          "plain": "把尺子切成几段，每段贴一个标签。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "55 -> C",
+            "65 -> B",
+            "85 -> A"
+          ],
+          "related": "pandas: pd.cut(scores, bins=[...], labels=[...])。",
+          "task": "scores = [55, 65, 85]，输出 C / B / A。",
+          "starter": "scores = [55, 65, 85]\n# TODO\n",
+          "solution": "scores = [55, 65, 85]\nfor s in scores:\n    if s >= 80:\n        print(\"A\")\n    elif s >= 60:\n        print(\"B\")\n    else:\n        print(\"C\")",
+          "expected": "C\nB\nA",
+          "hints": [
+            "用 if/elif",
+            "每行一个等级",
+            "按区间判断"
+          ],
+          "minutes": 17
+        }
+      ]
+    },
+    {
+      "id": "ds-eda1",
+      "title": "探索性数据分析 I",
+      "subtitle": "集中趋势、离散度、分布",
+      "desc": "集中趋势、离散度、分布",
+      "topics": "mean/median/mode、variance、histogram、chart choice",
+      "color": "#F78FB3",
+      "ds": true,
+      "lessons": [
+        {
+          "id": "ds-eda1-q1",
+          "number": "D6.1",
+          "chapter": "ds-eda1",
+          "title": "均值、中位数、众数",
+          "subtitle": "三种集中趋势",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "均值受极值影响，中位数稳健，众数适合类别或重复值。",
+          "plain": "三个“中心”从不同角度看数据。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "mean=sum/len",
+            "median 排序取中间",
+            "mode 出现最多"
+          ],
+          "related": "pandas: mean()/median()/mode()。",
+          "task": "values = [1,2,2,3,100]，输出 mean、median、mode。",
+          "starter": "values = [1, 2, 2, 3, 100]\n# TODO\n",
+          "solution": "values = [1, 2, 2, 3, 100]\ns = sorted(values)\nmean = sum(values) / len(values)\nmedian = s[len(s)//2]\ncounts = {}\nfor v in values:\n    counts[v] = counts.get(v, 0) + 1\nmode = max(counts, key=counts.get)\nprint(mean)\nprint(median)\nprint(mode)",
+          "expected": "21.6\n2\n2",
+          "hints": [
+            "先排序",
+            "偶数个取中间两个平均",
+            "众数用字典计数"
+          ],
+          "minutes": 17
+        },
+        {
+          "id": "ds-eda1-q2",
+          "number": "D6.2",
+          "chapter": "ds-eda1",
+          "title": "极差与方差",
+          "subtitle": "离散程度",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "极差 = max-min；方差衡量各值与均值的平均平方距离。",
+          "plain": "看数据是挤在一起，还是散得很开。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "range=4",
+            "mean=4",
+            "方差=8/3≈2.67"
+          ],
+          "related": "pandas: var()/std()，默认样本方差；numpy.var 默认总体方差。",
+          "task": "values = [2,4,6]，输出 range 和 population variance。",
+          "starter": "values = [2, 4, 6]\n# TODO\n",
+          "solution": "values = [2, 4, 6]\nmean = sum(values) / len(values)\nvar = sum((x - mean) ** 2 for x in values) / len(values)\nprint(max(values) - min(values))\nprint(round(var, 2))",
+          "expected": "4\n2.67",
+          "hints": [
+            "先求均值",
+            "平方差求和",
+            "除以 n"
+          ],
+          "minutes": 20
+        },
+        {
+          "id": "ds-eda1-q3",
+          "number": "D6.3",
+          "chapter": "ds-eda1",
+          "title": "直方图分箱",
+          "subtitle": "看分布形状",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "直方图把数值分成区间，统计每个区间的频数。",
+          "plain": "把数据按区间放进一排桶里，数每桶多少个。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "1,2,2 -> 第一箱 3",
+            "3,4 -> 第二箱 2",
+            "5 -> 第三箱 1"
+          ],
+          "related": "pandas: df[\"col\"].hist()；Seaborn: sns.histplot()。",
+          "task": "values = [1,2,2,3,4,5]，按 1-2、3-4、5-6 三箱输出频数。",
+          "starter": "values = [1,2,2,3,4,5]\n# TODO\n",
+          "solution": "values = [1, 2, 2, 3, 4, 5]\na = b = c = 0\nfor v in values:\n    if v <= 2:\n        a += 1\n    elif v <= 4:\n        b += 1\n    else:\n        c += 1\nprint(a, b, c)",
+          "expected": "3 2 1",
+          "hints": [
+            "三个计数器",
+            "按区间判断",
+            "输出三个数"
+          ],
+          "minutes": 17
+        },
+        {
+          "id": "ds-eda1-q4",
+          "number": "D6.4",
+          "chapter": "ds-eda1",
+          "title": "图表选择",
+          "subtitle": "比较、趋势、分布、关系",
+          "difficulty": 2,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "类别比较用柱状图，时间趋势用折线图，单变量分布用直方图/箱线图，两变量关系用散点图。",
+          "plain": "先问“我想看什么”，再选图。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "compare -> bar",
+            "trend -> line",
+            "distribution -> hist",
+            "relationship -> scatter"
+          ],
+          "related": "Matplotlib/Seaborn 是绘图库，图表选择属于分析判断。",
+          "task": "把 [\"compare\",\"trend\",\"distribution\",\"relationship\"] 映射为 bar/line/hist/scatter 并输出。",
+          "starter": "questions = [\"compare\", \"trend\", \"distribution\", \"relationship\"]\n# TODO\n",
+          "solution": "questions = [\"compare\", \"trend\", \"distribution\", \"relationship\"]\nm = {\"compare\":\"bar\",\"trend\":\"line\",\"distribution\":\"hist\",\"relationship\":\"scatter\"}\nfor q in questions:\n    print(m[q])",
+          "expected": "bar\nline\nhist\nscatter",
+          "hints": [
+            "建立字典映射",
+            "按输入顺序输出",
+            "每行一个"
+          ],
+          "minutes": 14
+        }
+      ]
+    },
+    {
+      "id": "ds-eda2",
+      "title": "探索性数据分析 II",
+      "subtitle": "分组、相关、交叉表、质量",
+      "desc": "分组、相关、交叉表、质量",
+      "topics": "groupby、covariance、crosstab、quality checks",
+      "color": "#FFB86B",
+      "ds": true,
+      "lessons": [
+        {
+          "id": "ds-eda2-q1",
+          "number": "D7.1",
+          "chapter": "ds-eda2",
+          "title": "分组聚合",
+          "subtitle": "groupby 的思想",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "先按键分组，再对每组做聚合（计数、求和、平均）。",
+          "plain": "把相同标签的行放进同一个抽屉，再统计每个抽屉。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "按 dept 分组",
+            "累加 pay",
+            "按 A/B 输出"
+          ],
+          "related": "pandas: df.groupby(\"dept\")[\"pay\"].sum()。",
+          "task": "rows = [{\"dept\":\"A\",\"pay\":10},{\"dept\":\"B\",\"pay\":20},{\"dept\":\"A\",\"pay\":30}]，输出 A:40, B:20。",
+          "starter": "rows = [{\"dept\":\"A\",\"pay\":10},{\"dept\":\"B\",\"pay\":20},{\"dept\":\"A\",\"pay\":30}]\n# TODO\n",
+          "solution": "rows = [{\"dept\":\"A\",\"pay\":10},{\"dept\":\"B\",\"pay\":20},{\"dept\":\"A\",\"pay\":30}]\ntotals = {}\nfor r in rows:\n    totals[r[\"dept\"]] = totals.get(r[\"dept\"], 0) + r[\"pay\"]\nfor k in sorted(totals):\n    print(k + \":\" + str(totals[k]))",
+          "expected": "A:40\nB:20",
+          "hints": [
+            "用字典累加",
+            "遍历 rows",
+            "输出排序后的键"
+          ],
+          "minutes": 17
+        },
+        {
+          "id": "ds-eda2-q2",
+          "number": "D7.2",
+          "chapter": "ds-eda2",
+          "title": "协方差与相关方向",
+          "subtitle": "两个变量一起变",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "协方差为正表示同向变化，为负表示反向变化；相关系数把它标准化到 -1 到 1。",
+          "plain": "看两个变量是牵着手走，还是往相反方向走。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "先求两个均值",
+            "乘偏差求和",
+            "除以 n"
+          ],
+          "related": "pandas: df.cov(), df.corr()；相关系数比协方差更易比较。",
+          "task": "x=[1,2,3], y=[2,4,6]，输出协方差 1.33（两位小数）。",
+          "starter": "x = [1, 2, 3]\ny = [2, 4, 6]\n# TODO\n",
+          "solution": "x = [1, 2, 3]\ny = [2, 4, 6]\nmx = sum(x) / len(x)\nmy = sum(y) / len(y)\ncov = sum((a - mx) * (b - my) for a, b in zip(x, y)) / len(x)\nprint(round(cov, 2))",
+          "expected": "1.33",
+          "hints": [
+            "mean x=2,y=4",
+            "偏差乘积和=4",
+            "4/3=1.33"
+          ],
+          "minutes": 20
+        },
+        {
+          "id": "ds-eda2-q3",
+          "number": "D7.3",
+          "chapter": "ds-eda2",
+          "title": "交叉表",
+          "subtitle": "两个类别变量的组合",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "交叉表统计两个类别变量每种组合的频数。",
+          "plain": "把两个分类列的搭配次数写成表格。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "按 (color,size) 组合计数",
+            "按组合排序",
+            "输出 key:count"
+          ],
+          "related": "pandas: pd.crosstab(df[\"color\"], df[\"size\"])。",
+          "task": "rows 的 color=[red,blue,red], size=[S,M,S]，输出 red-S:2, blue-M:1。",
+          "starter": "colors = [\"red\", \"blue\", \"red\"]\nsizes = [\"S\", \"M\", \"S\"]\n# TODO\n",
+          "solution": "colors = [\"red\", \"blue\", \"red\"]\nsizes = [\"S\", \"M\", \"S\"]\ncounts = {}\nfor c, s in zip(colors, sizes):\n    key = c + \"-\" + s\n    counts[key] = counts.get(key, 0) + 1\nfor k in sorted(counts):\n    print(k + \":\" + str(counts[k]))",
+          "expected": "blue-M:1\nred-S:2",
+          "hints": [
+            "用字典计数",
+            "键是元组",
+            "排序后输出"
+          ],
+          "minutes": 17
+        },
+        {
+          "id": "ds-eda2-q4",
+          "number": "D7.4",
+          "chapter": "ds-eda2",
+          "title": "数据质量检查",
+          "subtitle": "一致性、范围、重复",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "EDA 也要检查数据质量：缺失、重复、越界、类型错误、异常值。",
+          "plain": "先确认数据可信，再相信分析结果。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "200 越界",
+            "-5 越界",
+            "10 重复"
+          ],
+          "related": "pandas: describe(), duplicated(), between()。",
+          "task": "检查 [10, 200, -5, 10] 是否有越界（0-100）和重复，输出 out_of_range:2, duplicate:True。",
+          "starter": "values = [10, 200, -5, 10]\n# TODO\n",
+          "solution": "values = [10, 200, -5, 10]\nout = 0\nfor v in values:\n    if v < 0 or v > 100:\n        out += 1\nprint(\"out_of_range:\" + str(out))\nprint(\"duplicate:\" + str(len(set(values)) != len(values)))",
+          "expected": "out_of_range:2\nduplicate:True",
+          "hints": [
+            "计数越界",
+            "用 len(set) 判重复",
+            "按格式输出"
+          ],
+          "minutes": 17
+        }
+      ]
+    },
+    {
+      "id": "ds-ml",
+      "title": "机器学习入门",
+      "subtitle": "监督/无监督、划分、指标",
+      "desc": "监督/无监督、划分、指标",
+      "topics": "classification/regression/clustering、train/test、precision/recall、CV",
+      "color": "#E6C15A",
+      "ds": true,
+      "lessons": [
+        {
+          "id": "ds-ml-q1",
+          "number": "D8.1",
+          "chapter": "ds-ml",
+          "title": "监督与无监督",
+          "subtitle": "有没有标签",
+          "difficulty": 2,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "监督学习使用带标签数据（分类/回归）；无监督学习寻找结构（聚类/降维）。",
+          "plain": "有答案叫监督，没答案叫无监督。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "spam/ham 是分类",
+            "房价是回归",
+            "客户分群是聚类"
+          ],
+          "related": "sklearn: LogisticRegression、LinearRegression、KMeans。",
+          "task": "把 [\"spam/ham\",\"house price\",\"customer groups\"] 分类为 classification/regression/clustering 并输出。",
+          "starter": "tasks = [\"spam/ham\", \"house price\", \"customer groups\"]\n# TODO\n",
+          "solution": "tasks = [\"spam/ham\", \"house price\", \"customer groups\"]\nprint(\"classification\")\nprint(\"regression\")\nprint(\"clustering\")",
+          "expected": "classification\nregression\nclustering",
+          "hints": [
+            "按标签类型判断",
+            "每行一个任务",
+            "保留顺序"
+          ],
+          "minutes": 14
+        },
+        {
+          "id": "ds-ml-q2",
+          "number": "D8.2",
+          "chapter": "ds-ml",
+          "title": "训练集与测试集",
+          "subtitle": "不要用考试题复习",
+          "difficulty": 2,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "训练集用于拟合，测试集用于评估泛化；测试集不能参与调参。",
+          "plain": "用练习题学习，用考试题检验。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "前 4 个训练",
+            "后 2 个测试",
+            "输出两个列表"
+          ],
+          "related": "sklearn: train_test_split(X, y, test_size=0.2, random_state=42)。",
+          "task": "把 [1,2,3,4,5,6] 按前 4 个训练、后 2 个测试输出两个列表。",
+          "starter": "data = [1, 2, 3, 4, 5, 6]\n# TODO\n",
+          "solution": "data = [1, 2, 3, 4, 5, 6]\nprint(data[:4])\nprint(data[4:])",
+          "expected": "[1, 2, 3, 4]\n[5, 6]",
+          "hints": [
+            "切片 [:4] 和 [4:]",
+            "print 两个列表",
+            "保持顺序"
+          ],
+          "minutes": 14
+        },
+        {
+          "id": "ds-ml-q3",
+          "number": "D8.3",
+          "chapter": "ds-ml",
+          "title": "分类指标",
+          "subtitle": "accuracy、precision、recall",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "accuracy 是整体正确率；precision 看预测为正的中有多少真阳性；recall 看真实正例中有多少被找到。",
+          "plain": "accuracy 看总分，precision 看报警准不准，recall 看漏没漏。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "TP=2, TN=1, FP=1, FN=1",
+            "accuracy=3/5",
+            "precision=2/3, recall=2/3"
+          ],
+          "related": "sklearn: accuracy_score, precision_score, recall_score。",
+          "task": "y_true=[1,0,1,1,0], y_pred=[1,0,0,1,1]，输出 accuracy、precision、recall（两位小数）。",
+          "starter": "y_true = [1, 0, 1, 1, 0]\ny_pred = [1, 0, 0, 1, 1]\n# TODO\n",
+          "solution": "y_true = [1, 0, 1, 1, 0]\ny_pred = [1, 0, 0, 1, 1]\ntp = fp = fn = tn = 0\nfor t, p in zip(y_true, y_pred):\n    if t == 1 and p == 1: tp += 1\n    elif t == 0 and p == 1: fp += 1\n    elif t == 1 and p == 0: fn += 1\n    else: tn += 1\nacc = (tp + tn) / len(y_true)\nprec = tp / (tp + fp)\nrec = tp / (tp + fn)\nprint(round(acc, 2))\nprint(round(prec, 2))\nprint(round(rec, 2))",
+          "expected": "0.6\n0.67\n0.67",
+          "hints": [
+            "先数 TP/FP/FN/TN",
+            "套公式",
+            "round 两位"
+          ],
+          "minutes": 20
+        },
+        {
+          "id": "ds-ml-q4",
+          "number": "D8.4",
+          "chapter": "ds-ml",
+          "title": "过拟合与交叉验证",
+          "subtitle": "模型不是越复杂越好",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "过拟合是训练集很好、测试集很差；交叉验证把数据分多折轮流验证，评估更稳定。",
+          "plain": "背答案的学生，遇到新题就露馅。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "每折 2 个",
+            "第 1 折 [1,2]",
+            "第 2 折 [3,4]",
+            "第 3 折 [5,6]"
+          ],
+          "related": "sklearn: cross_val_score(model, X, y, cv=3)。",
+          "task": "把 [1,2,3,4,5,6] 分成 3 折，输出每折测试集（按顺序）。",
+          "starter": "data = [1, 2, 3, 4, 5, 6]\n# TODO\n",
+          "solution": "data = [1, 2, 3, 4, 5, 6]\nfor i in range(0, len(data), 2):\n    print(data[i:i+2])",
+          "expected": "[1, 2]\n[3, 4]\n[5, 6]",
+          "hints": [
+            "按 2 个一组切片",
+            "循环输出",
+            "每行一个列表"
+          ],
+          "minutes": 17
+        }
+      ]
+    },
+    {
+      "id": "ds-practice",
+      "title": "WIA1007 Tutorial 实战",
+      "subtitle": "把课程知识串成流程",
+      "desc": "把课程知识串成流程",
+      "topics": "数据类型、预处理、EDA、ML workflow",
+      "color": "#9ED7C4",
+      "ds": true,
+      "lessons": [
+        {
+          "id": "ds-practice-q1",
+          "number": "D9.1",
+          "chapter": "ds-practice",
+          "title": "Tutorial：数据类型判断",
+          "subtitle": "给每个字段贴标签",
+          "difficulty": 2,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "判断字段是定量/定性、离散/连续，并说明适合的图表。",
+          "plain": "先判断数据类型，再决定怎么分析。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "age 定量离散",
+            "height 定量连续",
+            "city 定性"
+          ],
+          "related": "pandas dtype 只能区分数值/对象，不能代替统计类型判断。",
+          "task": "fields = [(\"age\",\"quantitative\",\"discrete\"), (\"height\",\"quantitative\",\"continuous\"), (\"city\",\"qualitative\",\"-\")]，按格式输出。",
+          "starter": "fields = [(\"age\",\"quantitative\",\"discrete\"), (\"height\",\"quantitative\",\"continuous\"), (\"city\",\"qualitative\",\"-\")]\n# TODO\n",
+          "solution": "fields = [(\"age\",\"quantitative\",\"discrete\"), (\"height\",\"quantitative\",\"continuous\"), (\"city\",\"qualitative\",\"-\")]\nfor f in fields:\n    print(f[0] + \":\" + f[1] + \"/\" + f[2])",
+          "expected": "age:quantitative/discrete\nheight:quantitative/continuous\ncity:qualitative/-",
+          "hints": [
+            "遍历元组",
+            "用 | 拼接",
+            "输出三行"
+          ],
+          "minutes": 14
+        },
+        {
+          "id": "ds-practice-q2",
+          "number": "D9.2",
+          "chapter": "ds-practice",
+          "title": "Tutorial：预处理流水线",
+          "subtitle": "缺失→重复→缩放",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "预处理顺序通常是：清洗类型 → 处理缺失 → 去重 → 处理异常 → 编码/缩放。",
+          "plain": "先把数据弄干净，再送进模型。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "均值=(10+10+30)/3=16.67",
+            "填充 None 后 [10,16.67,10,30]",
+            "保序去重后 [10,16.67,30]"
+          ],
+          "related": "pandas: fillna → drop_duplicates → StandardScaler。",
+          "task": "values = [10, None, 10, 30]，先填均值再去重，输出 [10.0, 16.67, 30.0]（保留两位）。",
+          "starter": "values = [10, None, 10, 30]\n# TODO\n",
+          "solution": "values = [10, None, 10, 30]\nvalid = [v for v in values if v is not None]\navg = sum(valid) / len(valid)\nfilled = [avg if v is None else v for v in values]\nseen = set()\nresult = []\nfor v in filled:\n    if v not in seen:\n        seen.add(v)\n        result.append(v)\nprint([round(float(v), 2) for v in result])",
+          "expected": "[10.0, 16.67, 30.0]",
+          "hints": [
+            "先算有效均值",
+            "替换 None",
+            "用 set 保序去重"
+          ],
+          "minutes": 20
+        },
+        {
+          "id": "ds-practice-q3",
+          "number": "D9.3",
+          "chapter": "ds-practice",
+          "title": "Tutorial：EDA 摘要",
+          "subtitle": "均值、极值、缺失",
+          "difficulty": 3,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "EDA 先看数据规模和摘要统计，再画图；不要一上来就建模。",
+          "plain": "先体检，再开药。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "count 不计 None",
+            "mean=(2+4+4+10)/4",
+            "max=10"
+          ],
+          "related": "pandas: df.info(), describe(), isna().sum()。",
+          "task": "values = [2,4,4,None,10]，输出 count=4、mean=5.0、max=10。",
+          "starter": "values = [2, 4, 4, None, 10]\n# TODO\n",
+          "solution": "values = [2, 4, 4, None, 10]\nvalid = [v for v in values if v is not None]\nprint(\"count=\" + str(len(valid)))\nprint(\"mean=\" + str(sum(valid) / len(valid)))\nprint(\"max=\" + str(max(valid)))",
+          "expected": "count=4\nmean=5.0\nmax=10",
+          "hints": [
+            "过滤 None",
+            "算 count/mean/max",
+            "按三行输出"
+          ],
+          "minutes": 17
+        },
+        {
+          "id": "ds-practice-q4",
+          "number": "D9.4",
+          "chapter": "ds-practice",
+          "title": "Tutorial：ML 流程",
+          "subtitle": "从数据到指标",
+          "difficulty": 4,
+          "since": "",
+          "classic": false,
+          "tutorial": false,
+          "ds": true,
+          "normal": "机器学习流程：定义问题 → 准备 X/y → 划分 → 训练 → 预测 → 评估 → 解释。",
+          "plain": "先明确预测什么，再选模型和指标。",
+          "example": "",
+          "exampleOutput": "",
+          "points": [
+            "问题定义最前",
+            "评估最后",
+            "每行一个"
+          ],
+          "related": "sklearn 的 fit/predict/score 对应训练/预测/评估。",
+          "task": "按顺序输出：problem / split / train / predict / evaluate。",
+          "starter": "steps = [\"problem\", \"split\", \"train\", \"predict\", \"evaluate\"]\n# TODO\n",
+          "solution": "steps = [\"problem\", \"split\", \"train\", \"predict\", \"evaluate\"]\nfor s in steps:\n    print(s)",
+          "expected": "problem\nsplit\ntrain\npredict\nevaluate",
+          "hints": [
+            "使用列表",
+            "for 输出",
+            "保留顺序"
+          ],
+          "minutes": 20
+        }
+      ]
+    }
+  ]
+}
