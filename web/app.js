@@ -1042,9 +1042,9 @@ function renderPython8Task(stage) {
     ${(stage.points || []).length ? `<div class="block"><h3>本页知识点</h3><ul class="points">${stage.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
     ${stage.related ? `<div class="block example"><h3>相关知识点 / 真实库写法</h3><div>${nl(stage.related)}</div></div>` : ''}
     ${(stage.hints || []).length ? `<div class="block"><h3>提示（点一次显示一条）</h3><div id="j8-hints"></div><button class="btn ghost small mt-s" id="j8-hint-btn">显示一条提示</button></div>` : ''}
-    <div class="editor-card"><div class="editor-head"><span class="dots"><i></i><i></i><i></i></span><span>main.py · 不计时</span></div><textarea class="editor" id="j8-code">${esc(P.code['java8:' + stage.id] || stage.starter || '')}</textarea></div>
+    <div class="editor-card"><div class="editor-head"><span class="dots"><i></i><i></i><i></i></span><span>main.py · 不计时</span></div><textarea class="editor" id="j8-code">${esc(P.code['java8v2:' + stage.id] || stage.starter || '')}</textarea></div>
     <div class="btn-row mt-s"><button class="btn" id="j8-run">▶ 运行并修复</button><button class="btn ghost" id="j8-reset">重置</button></div><div id="j8-result"></div></div>`;
-  loadEditor(document.getElementById('j8-code'), P.code['java8:' + stage.id] || stage.starter || '', 'java8:' + stage.id);
+  loadEditor(document.getElementById('j8-code'), P.code['java8v2:' + stage.id] || stage.starter || '', 'java8v2:' + stage.id);
   document.getElementById('j8-reset').onclick = () => { if (activeCM) activeCM.setValue(stage.starter || ''); };
   let hintIndex = 0;
   const hintBtn = document.getElementById('j8-hint-btn');

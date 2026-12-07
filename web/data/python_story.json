@@ -65,7 +65,7 @@
         }
       ],
       "prompt": "输出一行：Hello, Python!",
-      "starter": "# 在这里写下你的第一行 Python\n",
+      "starter": "# 用 print 输出 Hello, Python!\n",
       "solution": "print(\"Hello, Python!\")",
       "expected": "Hello, Python!",
       "reading": false,
@@ -80,7 +80,10 @@
       ],
       "related": "",
       "chapterNo": 1,
-      "chapterName": "终端河岸"
+      "chapterName": "终端河岸",
+      "task": "输出一行：Hello, Python!",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-2",
@@ -120,7 +123,10 @@
       ],
       "related": "",
       "chapterNo": 1,
-      "chapterName": "终端河岸"
+      "chapterName": "终端河岸",
+      "task": "创建变量 language，值为 Python，然后输出：I love Python",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-3",
@@ -145,7 +151,7 @@
         }
       ],
       "prompt": "输出 2 的 10 次方，再输出 17 除以 5 的余数。",
-      "starter": "print(2 ** 10)\nprint(17 % 5)\n",
+      "starter": "# 输出 2 的 10 次方\n\n# 输出 17 除以 5 的余数\n",
       "solution": "print(2 ** 10)\nprint(17 % 5)",
       "expected": "1024\n2",
       "reading": false,
@@ -161,7 +167,10 @@
       ],
       "related": "",
       "chapterNo": 1,
-      "chapterName": "终端河岸"
+      "chapterName": "终端河岸",
+      "task": "输出 2 的 10 次方，再输出 17 除以 5 的余数。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-4",
@@ -200,7 +209,10 @@
       ],
       "related": "",
       "chapterNo": 1,
-      "chapterName": "终端河岸"
+      "chapterName": "终端河岸",
+      "task": "用注释写一句“计算面积”，然后输出边长 6 的正方形面积。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-5",
@@ -245,7 +257,10 @@
       ],
       "related": "",
       "chapterNo": 1,
-      "chapterName": "终端河岸"
+      "chapterName": "终端河岸",
+      "task": "把字符串 \"25\" 转成整数，加 5，再输出结果。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-6",
@@ -295,7 +310,10 @@
       ],
       "related": "",
       "chapterNo": 2,
-      "chapterName": "字符串渡口"
+      "chapterName": "字符串渡口",
+      "task": "输出 \"Quest\" 的第一个字符和最后一个字符。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-7",
@@ -335,7 +353,10 @@
       ],
       "related": "",
       "chapterNo": 2,
-      "chapterName": "字符串渡口"
+      "chapterName": "字符串渡口",
+      "task": "输出 \"abcdef\" 的前三个字符和最后两个字符。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-8",
@@ -375,7 +396,10 @@
       ],
       "related": "",
       "chapterNo": 2,
-      "chapterName": "字符串渡口"
+      "chapterName": "字符串渡口",
+      "task": "把 \"  hello world  \" 去掉两端空格并改成首字母大写输出。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-9",
@@ -420,7 +444,10 @@
       ],
       "related": "",
       "chapterNo": 2,
-      "chapterName": "字符串渡口"
+      "chapterName": "字符串渡口",
+      "task": "用 format 输出：Python score = 100",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-10",
@@ -465,7 +492,10 @@
       ],
       "related": "",
       "chapterNo": 2,
-      "chapterName": "字符串渡口"
+      "chapterName": "字符串渡口",
+      "task": "把 \"red green blue\" 按空格拆分，再用 / 连接输出。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-11",
@@ -515,7 +545,10 @@
       ],
       "related": "",
       "chapterNo": 3,
-      "chapterName": "分岔轨道"
+      "chapterName": "分岔轨道",
+      "task": "如果温度大于 30，输出 hot。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-12",
@@ -555,7 +588,10 @@
       ],
       "related": "",
       "chapterNo": 3,
-      "chapterName": "分岔轨道"
+      "chapterName": "分岔轨道",
+      "task": "如果分数大于等于 60 输出 pass，否则输出 fail。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-13",
@@ -595,7 +631,10 @@
       ],
       "related": "",
       "chapterNo": 3,
-      "chapterName": "分岔轨道"
+      "chapterName": "分岔轨道",
+      "task": "按分数输出等级：90 以上 A，80 以上 B，否则 C。当前 78。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-14",
@@ -635,7 +674,10 @@
       ],
       "related": "",
       "chapterNo": 3,
-      "chapterName": "分岔轨道"
+      "chapterName": "分岔轨道",
+      "task": "输出 1 到 5。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-15",
@@ -680,7 +722,10 @@
       ],
       "related": "",
       "chapterNo": 3,
-      "chapterName": "分岔轨道"
+      "chapterName": "分岔轨道",
+      "task": "用 while 从 1 开始累加，直到和大于 10，输出最后的和。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-16",
@@ -730,7 +775,10 @@
       ],
       "related": "",
       "chapterNo": 4,
-      "chapterName": "列表集市"
+      "chapterName": "列表集市",
+      "task": "创建列表 [3, 6, 9]，输出第一个和最后一个元素。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-17",
@@ -770,7 +818,10 @@
       ],
       "related": "",
       "chapterNo": 4,
-      "chapterName": "列表集市"
+      "chapterName": "列表集市",
+      "task": "从 [1, 2, 3] 开始，在末尾加 4，再把 2 删掉，输出列表。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-18",
@@ -810,7 +861,10 @@
       ],
       "related": "",
       "chapterNo": 4,
-      "chapterName": "列表集市"
+      "chapterName": "列表集市",
+      "task": "输出列表 [5, 10, 15] 中每个元素的两倍，每行一个。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-19",
@@ -855,7 +909,10 @@
       ],
       "related": "",
       "chapterNo": 4,
-      "chapterName": "列表集市"
+      "chapterName": "列表集市",
+      "task": "把 [4, 2, 9, 1] 从小到大排序并输出总和。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-20",
@@ -900,7 +957,10 @@
       ],
       "related": "",
       "chapterNo": 4,
-      "chapterName": "列表集市"
+      "chapterName": "列表集市",
+      "task": "给定矩阵 [[1, 2], [3, 4]]，输出第一行第二个元素和第二行第一个元素。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-21",
@@ -949,7 +1009,10 @@
       ],
       "related": "",
       "chapterNo": 5,
-      "chapterName": "字典图书馆"
+      "chapterName": "字典图书馆",
+      "task": "创建字典 {\"name\": \"Python\", \"year\": 1991}，输出 name。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-22",
@@ -989,7 +1052,10 @@
       ],
       "related": "",
       "chapterNo": 5,
-      "chapterName": "字典图书馆"
+      "chapterName": "字典图书馆",
+      "task": "统计字典 {\"a\": 1} 中键 b 的值，不存在时输出 0，然后加入 b=2 并输出字典。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-23",
@@ -1029,7 +1095,10 @@
       ],
       "related": "",
       "chapterNo": 5,
-      "chapterName": "字典图书馆"
+      "chapterName": "字典图书馆",
+      "task": "遍历 {\"x\": 10, \"y\": 20}，每行输出 key=value。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-24",
@@ -1070,7 +1139,10 @@
       ],
       "related": "",
       "chapterNo": 5,
-      "chapterName": "字典图书馆"
+      "chapterName": "字典图书馆",
+      "task": "输出去重后的列表 [1, 1, 2, 3, 3] 的集合，并输出元素个数。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-25",
@@ -1115,7 +1187,10 @@
       ],
       "related": "",
       "chapterNo": 5,
-      "chapterName": "字典图书馆"
+      "chapterName": "字典图书馆",
+      "task": "统计字符串 \"banana\" 中每个字符出现的次数并输出字典。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-26",
@@ -1164,7 +1239,10 @@
       ],
       "related": "",
       "chapterNo": 6,
-      "chapterName": "函数工坊"
+      "chapterName": "函数工坊",
+      "task": "定义 square(n) 返回平方，输出 square(6)。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-27",
@@ -1203,7 +1281,10 @@
       ],
       "related": "",
       "chapterNo": 6,
-      "chapterName": "函数工坊"
+      "chapterName": "函数工坊",
+      "task": "定义 repeat(text, n=2) 返回重复 n 次的字符串，输出 repeat(\"ab\", 3)。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-28",
@@ -1243,7 +1324,10 @@
       ],
       "related": "",
       "chapterNo": 6,
-      "chapterName": "函数工坊"
+      "chapterName": "函数工坊",
+      "task": "定义 f() 内部创建 name=\"inner\" 并返回，外面输出 f() 和全局 name=\"outer\"。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-29",
@@ -1288,7 +1372,10 @@
       ],
       "related": "",
       "chapterNo": 6,
-      "chapterName": "函数工坊"
+      "chapterName": "函数工坊",
+      "task": "用 map 把 [1, 2, 3] 每个元素加 10，输出列表。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-30",
@@ -1333,7 +1420,10 @@
       ],
       "related": "",
       "chapterNo": 6,
-      "chapterName": "函数工坊"
+      "chapterName": "函数工坊",
+      "task": "用递归实现斐波那契 fib(n)，输出 fib(7)。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-31",
@@ -1382,7 +1472,10 @@
       ],
       "related": "",
       "chapterNo": 7,
-      "chapterName": "对象温室"
+      "chapterName": "对象温室",
+      "task": "定义类 Book，创建实例并设置 title=\"Python\"，输出 title。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-32",
@@ -1421,7 +1514,10 @@
       ],
       "related": "",
       "chapterNo": 7,
-      "chapterName": "对象温室"
+      "chapterName": "对象温室",
+      "task": "定义 Student 类，__init__ 接收 name，创建 Student(\"Ada\") 并输出 name。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-33",
@@ -1460,7 +1556,10 @@
       ],
       "related": "",
       "chapterNo": 7,
-      "chapterName": "对象温室"
+      "chapterName": "对象温室",
+      "task": "定义 Rectangle，__init__ 保存 w/h，area() 返回面积，输出 Rectangle(3,4).area()。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-34",
@@ -1499,7 +1598,10 @@
       ],
       "related": "",
       "chapterNo": 7,
-      "chapterName": "对象温室"
+      "chapterName": "对象温室",
+      "task": "定义 Animal 的 name 属性，Dog 继承 Animal 并增加 speak() 返回 \"woof\"，输出 Dog(\"Lucky\").speak()。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-35",
@@ -1543,7 +1645,10 @@
       ],
       "related": "",
       "chapterNo": 7,
-      "chapterName": "对象温室"
+      "chapterName": "对象温室",
+      "task": "定义 Point(1,2)，用 __str__ 输出 (1, 2)。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-36",
@@ -1592,7 +1697,10 @@
       ],
       "related": "",
       "chapterNo": 8,
-      "chapterName": "异常沼泽"
+      "chapterName": "异常沼泽",
+      "task": "捕获除以零异常，输出 cannot divide。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-37",
@@ -1631,7 +1739,10 @@
       ],
       "related": "",
       "chapterNo": 8,
-      "chapterName": "异常沼泽"
+      "chapterName": "异常沼泽",
+      "task": "分别捕获 ValueError 和 ZeroDivisionError，输入 \"abc\" 时输出 bad value。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-38",
@@ -1656,7 +1767,7 @@
         }
       ],
       "prompt": "try 中计算 1+1，成功时输出 ok，最后一定输出 done。",
-      "starter": "try:\n    x = 1 + 1\nexcept Exception:\n    print(\"err\")\nelse:\n    print(\"ok\")\nfinally:\n    print(\"done\")\n",
+      "starter": "try:\n    x = 1 + 1\nexcept Exception:\n    print(\"err\")\nelse:\n    # TODO: 成功时输出 ok\n    pass\nfinally:\n    # TODO: 无论成功失败都输出 done\n    pass\n",
       "solution": "try:\n    x = 1 + 1\nexcept Exception:\n    print(\"err\")\nelse:\n    print(\"ok\")\nfinally:\n    print(\"done\")",
       "expected": "ok\ndone",
       "reading": false,
@@ -1670,7 +1781,10 @@
       ],
       "related": "",
       "chapterNo": 8,
-      "chapterName": "异常沼泽"
+      "chapterName": "异常沼泽",
+      "task": "try 中计算 1+1，成功时输出 ok，最后一定输出 done。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-39",
@@ -1699,10 +1813,10 @@
           "portrait": "villain"
         }
       ],
-      "prompt": "定义 check(n)，n 小于 0 时 raise ValueError，否则返回 n；输出 check(5)。",
-      "starter": "def check(n):\n    # TODO\n    return n\n\nprint(check(5))\n",
-      "solution": "def check(n):\n    if n < 0:\n        raise ValueError(\"negative\")\n    return n\n\nprint(check(5))",
-      "expected": "5",
+      "prompt": "实现 check(n)：n 小于 0 时 raise ValueError，否则返回 n。输出 check(5)，再用 try/except 捕获 check(-1)，输出：5 / negative",
+      "starter": "def check(n):\n    # TODO: n 小于 0 时 raise ValueError\n    return n\n\nprint(check(5))\ntry:\n    check(-1)\nexcept ValueError:\n    print(\"negative\")\n",
+      "solution": "def check(n):\n    if n < 0:\n        raise ValueError(\"negative\")\n    return n\n\nprint(check(5))\ntry:\n    check(-1)\nexcept ValueError:\n    print(\"negative\")\n",
+      "expected": "5\nnegative",
       "reading": false,
       "hints": [
         "if n < 0: raise ValueError"
@@ -1714,7 +1828,10 @@
       ],
       "related": "",
       "chapterNo": 8,
-      "chapterName": "异常沼泽"
+      "chapterName": "异常沼泽",
+      "task": "实现 check(n)：n 小于 0 时 raise ValueError，否则返回 n。输出 check(5)，再用 try/except 捕获 check(-1)，输出：5 / negative",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-40",
@@ -1758,7 +1875,10 @@
       ],
       "related": "",
       "chapterNo": 8,
-      "chapterName": "异常沼泽"
+      "chapterName": "异常沼泽",
+      "task": "实现 safe_div(a,b)，b 为 0 返回 0，否则返回 a/b；输出 safe_div(10,0) 和 safe_div(10,2)。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-41",
@@ -1807,7 +1927,10 @@
       ],
       "related": "",
       "chapterNo": 9,
-      "chapterName": "推导星图"
+      "chapterName": "推导星图",
+      "task": "用列表推导式生成 1 到 5 的平方列表并输出。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-42",
@@ -1846,7 +1969,10 @@
       ],
       "related": "",
       "chapterNo": 9,
-      "chapterName": "推导星图"
+      "chapterName": "推导星图",
+      "task": "从 1 到 6 中筛出偶数，组成列表输出。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-43",
@@ -1886,7 +2012,10 @@
       ],
       "related": "",
       "chapterNo": 9,
-      "chapterName": "推导星图"
+      "chapterName": "推导星图",
+      "task": "用字典推导式生成 {1: \"a\", 2: \"b\"} 并输出。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-44",
@@ -1925,7 +2054,10 @@
       ],
       "related": "",
       "chapterNo": 9,
-      "chapterName": "推导星图"
+      "chapterName": "推导星图",
+      "task": "用生成器表达式计算 1 到 5 的平方和并输出。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-45",
@@ -1970,7 +2102,10 @@
       ],
       "related": "",
       "chapterNo": 9,
-      "chapterName": "推导星图"
+      "chapterName": "推导星图",
+      "task": "用 zip 把 [1,2,3] 和 [10,20,30] 相加，输出 [11, 22, 33]。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-46",
@@ -2019,7 +2154,10 @@
       ],
       "related": "",
       "chapterNo": 10,
-      "chapterName": "最终提交"
+      "chapterName": "最终提交",
+      "task": "统计 \"red blue red\" 中每个单词出现次数并输出字典。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-47",
@@ -2059,7 +2197,10 @@
       ],
       "related": "",
       "chapterNo": 10,
-      "chapterName": "最终提交"
+      "chapterName": "最终提交",
+      "task": "把 [\"bbb\", \"a\", \"cc\"] 按长度从长到短排序输出。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-48",
@@ -2099,7 +2240,10 @@
       ],
       "related": "",
       "chapterNo": 10,
-      "chapterName": "最终提交"
+      "chapterName": "最终提交",
+      "task": "把 [[1, 2], [3, 4]] 转置后输出。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-49",
@@ -2143,7 +2287,10 @@
       ],
       "related": "",
       "chapterNo": 10,
-      "chapterName": "最终提交"
+      "chapterName": "最终提交",
+      "task": "实现 is_pal(s)，输出 is_pal(\"level\") 和 is_pal(\"python\")。",
+      "stdin": "",
+      "mode": "output"
     },
     {
       "id": "main-50",
@@ -2188,7 +2335,10 @@
       ],
       "related": "",
       "chapterNo": 10,
-      "chapterName": "最终提交"
+      "chapterName": "最终提交",
+      "task": "给定 {\"Ada\": 90, \"Bob\": 80, \"Cara\": 100}，输出平均分和最高分学生。",
+      "stdin": "",
+      "mode": "output"
     }
   ],
   "ending": {
